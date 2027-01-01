@@ -1,10 +1,15 @@
-from sqlalchemy import Column,String,Integer,DateTime,ForeignKey
+from sqlalchemy import Column,String,Integer,DateTime,ForeignKey,Table
 from database import Base
 from datetime import datetime,timezone
 from sqlalchemy.orm import relationship
 
 
-
+project_members = Table(
+    "project_members",
+    Base.metadata,
+    Column("project_id", Integer, ForeignKey("projects.id", ondelete="CASCADE"), primary_key=True),
+    Column("user_id", Integer, ForeignKey("users.id", ondelete="CASCADE"), primary_key=True),
+)
 class Project(Base):
     __tablename__="projects"
     id=Column(Integer,primary_key=True,autoincrement=True)
@@ -17,6 +22,9 @@ class Project(Base):
                          cascade="all, delete-orphan")
     
     owner = relationship("User", back_populates="projects")
+    
+    members = relationship("User", secondary=project_members)
+    
     
 class Task(Base):
     __tablename__="tasks"

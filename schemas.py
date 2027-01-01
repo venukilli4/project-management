@@ -49,6 +49,14 @@ class UserRegister(BaseModel):
     email:EmailStr =Field(max_length=100)
     password:str =Field(min_length=8,max_length=128)
     
+class MemberAdd(BaseModel):
+    email:EmailStr
+
+class MemberResponse(BaseModel):
+    id:int
+    username:str
+    email:str
+
 class UserResponse(BaseModel):
     username:str
     email:str
@@ -118,4 +126,3 @@ class UserLogin(BaseModel):
 # class UserLogin(BaseModel):
 #     email: str
 #     password: str
-    
