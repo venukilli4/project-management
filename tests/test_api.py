@@ -44,6 +44,7 @@ def test_assignee_can_change_status_but_not_delete(client):
     member = login(client, "member")  # second user, id 2
     client.post("/project/", json={"name": "Website"}, headers=owner)
     client.post("/tasks/", json={"title": "Design", "project_id": 1}, headers=owner)
+    client.post("/project/1/members", json={"email": "member@example.com"}, headers=owner)
     client.patch("/tasks/assign", json={"task_id": 1, "user_id": 2}, headers=owner)
 
     status = client.patch("/tasks/1/status", json={"status": "completed"}, headers=member)

@@ -139,6 +139,9 @@ def assign_task(assign:AssignTask,
     if not user :
         raise HTTPException(status_code=404,
                             detail="user not found")
+    if user.id!=task.project.owner_id and user not in task.project.members:
+        raise HTTPException(status_code=400,
+                            detail="user is not a member of this project")
     task.assigned_to=assign.user_id
     
     db.commit()
@@ -303,6 +306,3 @@ def update_priority(data:UpdatePriority,
     
 #     db.commit()
 #     return {"messager":"priority successfully updated"}
-    
-
-         
