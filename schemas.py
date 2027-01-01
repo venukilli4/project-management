@@ -1,6 +1,6 @@
 from pydantic import BaseModel,Field,EmailStr
 from typing import Literal
-from datetime import datetime
+from datetime import datetime,date
 
 class ProjectCreate(BaseModel):
     name:str =Field(min_length=1,max_length=100)
@@ -15,12 +15,14 @@ class CreateTask(BaseModel):
     title:str =Field(min_length=1,max_length=100)
     description:str|None =Field(default=None,max_length=400)
     project_id:int
+    due_date:date|None =None
     
     
 class UpdateTask(BaseModel):
     title:str =Field(min_length=1,max_length=100)
     description:str|None =Field(default=None,max_length=400)
     project_id:int
+    due_date:date|None =None
 
     
 class ResponseTask(BaseModel):
@@ -31,6 +33,7 @@ class ResponseTask(BaseModel):
     assigned_to:int|None
     status:str|None
     priority:str
+    due_date:date|None
     created_at:datetime
     
 class UpdatePriority(BaseModel):

@@ -1,15 +1,14 @@
-from sqlalchemy import Column,String,Integer,DateTime,ForeignKey,Table
+from sqlalchemy import Column,String,Integer,DateTime,Date,ForeignKey,Table
 from database import Base
 from datetime import datetime,timezone
 from sqlalchemy.orm import relationship
 
 
-project_members = Table(
-    "project_members",
-    Base.metadata,
+
+project_members = Table("project_members", Base.metadata,
     Column("project_id", Integer, ForeignKey("projects.id", ondelete="CASCADE"), primary_key=True),
-    Column("user_id", Integer, ForeignKey("users.id", ondelete="CASCADE"), primary_key=True),
-)
+    Column("user_id", Integer, ForeignKey("users.id", ondelete="CASCADE"), primary_key=True))
+
 class Project(Base):
     __tablename__="projects"
     id=Column(Integer,primary_key=True,autoincrement=True)
@@ -22,9 +21,7 @@ class Project(Base):
                          cascade="all, delete-orphan")
     
     owner = relationship("User", back_populates="projects")
-    
     members = relationship("User", secondary=project_members)
-    
     
 class Task(Base):
     __tablename__="tasks"
@@ -35,6 +32,7 @@ class Task(Base):
     assigned_to=Column(Integer,ForeignKey("users.id"),nullable=True)
     status=Column(String(100),default="pending")    
     priority=Column(String(100),default="medium")
+    due_date=Column(Date,nullable=True)
     created_at=Column(DateTime(timezone=True),
                       default=lambda:datetime.now(timezone.utc))
   
@@ -103,5 +101,3 @@ class User(Base):
 #     projects = relationship("Project", back_populates="owner")
     
 #     assigned_tasks = relationship("Task", back_populates="assignee")
-    
-    

@@ -33,6 +33,7 @@ def create_task(task:CreateTask,db:Session =Depends(get_db),
     new_one=Task(title=task.title,
                  description=task.description,
                  project_id=task.project_id,
+                 due_date=task.due_date,
                 )
     
     db.add(new_one)
@@ -100,6 +101,7 @@ def update_task(task_id:int,
     task.title=update.title
     task.description=update.description
     task.project_id=update.project_id
+    task.due_date=update.due_date
     
     db.commit()
     return task
